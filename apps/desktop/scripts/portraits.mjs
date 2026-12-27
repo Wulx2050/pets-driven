@@ -1,5 +1,13 @@
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,9 +21,18 @@ const sources = {
   antigravity: ["gemini", "c92b04662bec0c0adcb83a886b91f4cb3f8daeb65f9fc3400e7a286e44ab1410"],
   deepseek: ["deepseek", "53212f1a109ac83f39d6b4016e85a8a6ccc90e0b9986d485401e076faff89087"],
 };
+// Source portraits ship with this repository in assets/portraits/. Set
+// AI_MOE_PERSONA_ASSETS to override; an external ai-moe-persona skill copy is
+// only used as a fallback when the bundled directory is absent.
+const bundledRoot = fileURLToPath(new URL("../../../assets/portraits/", import.meta.url));
+const legacyRoot = join(
+  process.env.CODEX_HOME || join(homedir(), ".codex"),
+  "skills",
+  "ai-moe-persona",
+  "assets",
+);
 const root =
-  process.env.AI_MOE_PERSONA_ASSETS ||
-  join(process.env.CODEX_HOME || join(homedir(), ".codex"), "skills", "ai-moe-persona", "assets");
+  process.env.AI_MOE_PERSONA_ASSETS || (existsSync(bundledRoot) ? bundledRoot : legacyRoot);
 const out = fileURLToPath(new URL("../public/portraits/", import.meta.url));
 mkdirSync(out, { recursive: true });
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
@@ -177,3 +194,18 @@ for (const [key, [name, expected]] of Object.entries(sources)) {
 }
 if (JSON.stringify(manifest) !== JSON.stringify(cache))
   writeFileSync(receipt, JSON.stringify(manifest, null, 2));
+
+// Stage bundled whole-body sheets into Vite's public directory so dev serves and
+// `vite build` bundles them at /portraits/movement/*.png.
+const bundledMovement = fileURLToPath(
+  new URL("../../../assets/portraits/movement/", import.meta.url),
+);
+if (existsSync(bundledMovement)) {
+  const destMovement = join(out, "movement");
+  mkdirSync(destMovement, { recursive: true });
+  for (const file of readdirSync(bundledMovement).filter((n) => n.endsWith(".png"))) {
+    const from = join(bundledMovement, file);
+    const to = join(destMovement, file);
+    if (!existsSync(to) || statSync(to).size !== statSync(from).size) copyFileSync(from, to);
+  }
+}

@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync } from "node:fs";
 
-// Portraits and full-body sheets are private local inputs. Registration
+// Whole-body sheets ship in assets/portraits/movement and are staged into
+// public/portraits/movement so Vite serves and bundles them. Registration
 // includes foot contacts and asymmetric details, so a same-size replacement
 // can still be incompatible with this version of body/frames.ts.
 const expected = {
@@ -25,12 +26,22 @@ const expected = {
   "deepseek-walk-right.png": "bd54d481b5f8db02595cdaf8fc9db0db7692c4151c571deed6d48bee894bb23a",
   "deepseek-walk.png": "a1d71a12b176a4bc392fb413403aacd44f22c5369b0d16bd71a0c3123a71567e",
 };
+const bundled = new URL("../../../assets/portraits/movement/", import.meta.url);
 const src = new URL("../public/portraits/movement/", import.meta.url);
 const out = new URL("../dist/portraits/movement/", import.meta.url);
+if (existsSync(bundled)) {
+  mkdirSync(src, { recursive: true });
+  for (const file of Object.keys(expected)) {
+    const from = new URL(file, bundled);
+    const to = new URL(file, src);
+    if (!existsSync(to) || statSync(to).size !== statSync(from).size) copyFileSync(from, to);
+  }
+}
 if (!existsSync(src) && !existsSync(out)) {
   console.warn("No local action sheets. Building with standing Live2D gestures only.");
 } else {
-  for (const root of [src, out]) {
+  const roots = existsSync(out) ? [src, out] : [src];
+  for (const root of roots) {
     assert.deepEqual(
       readdirSync(root)
         .filter((n) => n.endsWith(".png"))
@@ -48,5 +59,9 @@ if (!existsSync(src) && !existsSync(out)) {
       );
     }
   }
-  console.log("Verified 18 full-body sheets against the registered poses and packaged output.");
+  console.log(
+    existsSync(out)
+      ? "Verified 18 full-body sheets against the registered poses and packaged output."
+      : "Verified 18 bundled full-body sheets in public/ (dist/ not staged yet).",
+  );
 }

@@ -4,7 +4,7 @@ This repository is **Pets Driven Home（桌宠共居）**, a Windows fork of [yo
 
 Upstream's marketing site (`apps/web`), Remotion videos, `docs/assets` demo GIFs and NSIS installer pipeline are **not part of this checkout**. Packaging is done by the portable build script `scripts/build-windows.ps1` (default output: git-ignored `release/Windows/`, override with `-OutputDir`).
 
-Start with `CONTEXT.md` for the domain language and `ARCHITECTURE.md` for how the upstream modules connect (`README.md` covers the harness home in detail).
+Start with `CONTEXT.md` for the domain language and `ARCHITECTURE.md` for how the upstream modules connect (`README.md` is the concise bilingual-linked user guide; `docs/DEVELOPMENT.md` covers harness runtime boundaries, asset pipeline, full verification suite and provenance).
 
 ## Language
 
@@ -72,9 +72,8 @@ The Rust side is a Cargo workspace (root `Cargo.toml`): the desktop Tauri crate 
 
 ## Non-obvious rules
 
-- **Art inputs and licensing:** code is MIT (see `LICENSE`). Character illustrations and character designs remain copyrighted by their original artists (ZipZipPipe, 上善无形, etc.) — personal non-commercial use only, keep credits when sharing; `ai-chan-sheets` compilation and background scenery without characters are CC BY-NC-SA 4.0. See `LICENSE-ART` and `NOTICE.md` for exact scope. Never commit original portraits, derived transparent PNGs, Live2D MOC3 exports, full-body movement sheets or packaged binaries.
-- **Vite config builds portrait assets on every run:** `apps/desktop/vite.config.ts` executes `scripts/portraits.mjs` and `scripts/live2d/build.mjs` in its `config()` hook, so `vite`, `vitest`, `dev:playground` and `build:playground` all require `gpt.jpg`, `gemini.jpg` and `deepseek.jpg` from `ai-moe-persona` to be present with matching SHA-256 digests. `pnpm check` and `pnpm typecheck` do not run Vite and need no art.
-- **Movement sheets are optional at build time, required by `daily.py` and `movement.py`:** with no `apps/desktop/public/portraits/movement` directory, `scripts/movement.mjs` warns and builds with standing Live2D gestures only. A partial or hash-mismatched set fails intentionally to prevent misaligned limbs.
+- **Art inputs and licensing:** code is MIT (see `LICENSE`). Character illustrations and character designs remain copyrighted by their original artists (ZipZipPipe, 上善无形, etc.) — personal non-commercial use only, keep credits when sharing; `ai-chan-sheets` compilation and character-free background scenery are CC BY-NC-SA 4.0. The three source JPGs and 18 whole-body sheets are bundled under `assets/portraits/` and work out of the box without external downloads. See `LICENSE-ART` and `NOTICE.md`. Never commit build intermediates (`apps/desktop/public/portraits/`, `dist/`, staged `Live2D` packs, binaries).
+- **Bundled art pipeline:** `portraits.mjs` reads `assets/portraits/` by default (`AI_MOE_PERSONA_ASSETS` overrides) and stages `assets/portraits/movement/` into `apps/desktop/public/portraits/movement/` before Vite serves or bundles, so a fresh clone runs Vite/dev/vitest/build out of the box. `movement.mjs` verifies all 18 SHA-256 digests; `daily.py` and `movement.py` assert they are present in `dist/portraits/movement/` (build first).
 - **Harness host vs classic host:** the default harness home reads local session logs/metadata directly and does **not** start the classic loopback hook server. `plugins/pets-driven` hooks and the `127.0.0.1:43187` ingress belong to the `--classic` host.
 - **Gotcha: `pets/` at the repo root is the source of truth for built-in pets.** `pnpm sync-pets` copies it into each app's git-ignored public assets directory. Editing the copied output looks like it works until the next sync silently reverts it.
 - **Note: the pet window is a fixed 192x268 always-on-top overlay.** The OS window never shrinks, so the projection must center that fixed window rather than the scaled sprite frame — otherwise small pets sink and the collision capsule clips.

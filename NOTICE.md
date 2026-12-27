@@ -26,16 +26,18 @@ of its upstream code sources. Preserve the applicable copyright notices:
   local pet sheet layout and gaze conventions only; no Petdex runtime code or remote downloads.
 
 Additional references consulted during development (session readers, opening flow, launch
-sequences) are listed in the provenance table of `README.md` and `README.en.md`.
+sequences) are listed in the provenance table of [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md).
 
 ## 2. Character illustrations and characters — rights stay with original creators
 
-Rather than vendoring original portrait files, this repository **references their source
-repository directly** and follows the original authors' terms:
+Rather than requiring users to fetch another repository, this repository **bundles the three
+source portrait JPGs and 18 whole-body action drawings in `assets/portraits/`** while crediting
+and linking their source repository directly, and following the original authors' terms:
 
 - **Source repository:** <https://github.com/Wulx2050/ai-moe-persona>
-  - Files used at build time (read locally from your own clone): `assets/gpt.jpg`,
-    `assets/gemini.jpg`, `assets/deepseek.jpg`.
+  - Bundled files in `assets/portraits/`: `gpt.jpg`, `gemini.jpg`, `deepseek.jpg` (copied from
+    `ai-moe-persona` `assets/` and verified against SHA-256 digests), plus `movement/` containing
+    the 18 locally drawn whole-body action sheets adapted for this app.
   - Detailed provenance in that repository:
     <https://github.com/Wulx2050/ai-moe-persona/blob/main/references/credits.md>.
   - Its verbatim `LICENSE` is reproduced in [`LICENSE-ART`](LICENSE-ART). In summary:
@@ -73,6 +75,8 @@ Additional credits recorded by `ai-moe-persona` where applicable: `@甶丶` (pix
 
 Visual items in this repository specifically:
 
+- Source portraits and whole-body drawings in `assets/portraits/` (including `movement/`) are
+  covered by the non-commercial, attribution-required terms above; they are **not** MIT.
 - Background scenery illustrations without character figures
   (`apps/desktop/public/scenes/antigravity.png`, `apps/desktop/public/scenes/codex.png`,
   `apps/desktop/public/scenes/deepseek.png`, `apps/desktop/src/harness/observatory.png`)
@@ -82,12 +86,12 @@ Visual items in this repository specifically:
   documentation and showcase only; redistributing them must keep the original artists' credits
   and source link above and must not be commercial. No license to the underlying characters is granted.
 
-## 3. Files intentionally not committed
+## 3. Build intermediates intentionally not committed
 
-`apps/desktop/public/portraits/`, `Live2D` runtime packs, full-body movement PNGs, captured
-window frames, build outputs (`release/`, `target/`) and personal application profiles are
-git-ignored and must stay out of version control. Portraits are produced locally by
-`apps/desktop/scripts/portraits.mjs` from a local clone of `ai-moe-persona`.
+`apps/desktop/public/portraits/` (transparent cutouts, manifest and staged movement copies),
+`apps/desktop/dist/`, `Live2D` runtime packs, captured window frames, build outputs (`release/`,
+`target/`) and personal application profiles are git-ignored and stay out of version control.
+`portraits.mjs` generates transparent cutouts locally from the bundled JPGs in `assets/portraits/`.
 
 ## 4. Third-party guests
 

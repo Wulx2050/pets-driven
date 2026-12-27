@@ -22,9 +22,13 @@ reproduced **verbatim** below. Its key points are:
 
 In this repository (`Wulx2050/pets-driven`):
 
-- We **do not commit** original portrait JPGs, derived transparent PNGs, MOC3 models, or
-  full-body movement sheets. They are generated locally from each user's own copy of
-  `ai-moe-persona` (or supplied by the user locally).
+- The three source illustration JPGs (`gpt.jpg`, `gemini.jpg`, `deepseek.jpg`) and the
+  18 whole-body action drawings are bundled in `assets/portraits/` for convenience.
+  They remain subject to the original creators' rights and the terms stated above:
+  **personal, non-commercial use only; no commercial use; keep original credits when
+  sharing.** Locally generated transparent cutouts, MOC3 models, runtime packs and
+  build outputs (`public/portraits/`, `dist/`, `Live2D/` packs, `release/`) are build
+  intermediates and stay git-ignored.
 - Background scenery without characters (`apps/desktop/public/scenes/*.png` and
   `apps/desktop/src/harness/observatory.png`) is shared under **CC BY-NC-SA 4.0**.
 - Documentation screenshots under `docs/screenshots/` depict those characters and are provided
