@@ -1,0 +1,68 @@
+# Artwork Licensing & Upstream Notice (立绘与美术素材授权说明)
+
+This repository's **source code** is licensed under the MIT License (`LICENSE`).
+**Character illustrations and character designs are NOT covered by MIT.**
+
+Source repository referenced for all three lead illustrations:
+<https://github.com/Wulx2050/ai-moe-persona>
+
+To stay faithful to the original authors, the upstream repository's `LICENSE` is
+reproduced **verbatim** below. Its key points are:
+
+- Text written and organized by the `ai-moe-persona` author (e.g. `SKILL.md`, `README.md`,
+  `references/` text) is under **CC BY-NC-SA 4.0** (attribution, non-commercial, share-alike).
+- The portrait files under `assets/` come from **ZipZipPipe** and the other credited character
+  designers, cropped or scaled from setting boards at **`ai-chan-sheets`**
+  (<https://github.com/lmy414/ai-chan-sheets>, **CC BY-NC-SA 4.0**) or from the original images.
+  **Rights to the original portraits and character designs belong to their respective original
+  creators.** The `ai-moe-persona` repository does not re-license original rights on behalf of
+  those creators and does not grant licenses on unverified originals.
+- Usage requirement stated by upstream: **personal, non-commercial use only; no commercial use.
+  Keep the original artists' credits when reprinting or sharing.**
+
+In this repository (`Wulx2050/pets-driven`):
+
+- We **do not commit** original portrait JPGs, derived transparent PNGs, MOC3 models, or
+  full-body movement sheets. They are generated locally from each user's own copy of
+  `ai-moe-persona` (or supplied by the user locally).
+- Background scenery without characters (`apps/desktop/public/scenes/*.png` and
+  `apps/desktop/src/harness/observatory.png`) is shared under **CC BY-NC-SA 4.0**.
+- Documentation screenshots under `docs/screenshots/` depict those characters and are provided
+  for **non-commercial documentation/showcase only**. Sharing them requires keeping the original
+  artists' credits (ZipZipPipe《大AI和小AI们》, 上善无形 for 「溟月」, etc.) and noting the source
+  `https://github.com/Wulx2050/ai-moe-persona`; no rights to the underlying characters are granted.
+- The CC BY-NC-SA 4.0 deed/legal terms apply where stated above (see
+  <https://creativecommons.org/licenses/by-nc-sa/4.0/> and `LICENSES/CC-BY-NC-SA-4.0.txt` if present).
+
+Full provenance notes from `ai-moe-persona` (please read alongside this file):
+<https://github.com/Wulx2050/ai-moe-persona/blob/main/references/credits.md>
+
+---
+
+## Verbatim copy of `ai-moe-persona/LICENSE`
+
+Source: <https://github.com/Wulx2050/ai-moe-persona/blob/main/LICENSE>
+
+```text
+Copyright (c) 2026 lmy414，本仓库的整理与文字部分
+原始立绘与角色形象：Copyright (c) ZipZipPipe https://space.bilibili.com/4168597
+其余署名：@甶丶（pixiv 72492206）、@Immyxxr、B 站「识知不失智」、上善无形、「这个刀子真甜」等；
+部分条目的原作者未标注、授权记录为 unknown（见 references/credits.md）。
+
+本许可仅适用于本仓库作者的整理与文字工作，即 SKILL.md、README.md、LICENSE、
+references/ 下的全部文本（含 credits.md）与 .gitignore。
+
+上述内容依 Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International（CC BY-NC-SA 4.0）授权，条件为署名、非商业性使用、相同方式共享。
+许可全文：https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+assets/ 目录下的立绘来自 ZipZipPipe 及上述作者的角色设计，经 ai-chan-sheets
+（https://github.com/lmy414/ai-chan-sheets ，CC BY-NC-SA 4.0）设定板裁切或原图缩放
+而来，不在本许可范围内，本许可也不代替原始作品权利人的授权。
+原始立绘与角色形象的权利归各原作者所有；第 08 条章鱼风衣形态与第 19 条雪鸮居家
+形态的原图由用户提供，来源作者未标注，许可记录为 unknown。
+本仓库对未核实授权的原图不作授权，仅按来源信息收录。原作者或原始著作权方若认为
+本仓库内容不妥，请提 Issue，我们会立即删除。
+
+本仓库仅供个人、非商业的角色扮演使用；不得商用。转载或外传时请保留原作者署名。
+```

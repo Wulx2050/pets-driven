@@ -1,0 +1,65 @@
+/* Widen the shared Dialog into a terminal panel and left-align its body, the
+   same treatment PetdexTerminalDialog gives it. Everything inside the frame
+   reuses the `pd-eterm__*` chrome from terminal-section.css. */
+.pd-plugin-run-dialog.pd-dialog {
+  max-width: 720px;
+}
+
+.pd-plugin-run-dialog .pd-dialog__body {
+  text-align: left;
+}
+
+/* The command is waiting at the prompt, not running, so say so above the
+   terminal — otherwise the shell just looks stuck with text in it. */
+.pd-plugin-run__hint {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.pd-plugin-run__frame {
+  height: 340px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--term-bg);
+  border: 1px solid var(--border-soft);
+}
+
+/* The confirm takes over the footer, so it stacks its question above the two
+   answers rather than sitting in the dialog's single centred button row. */
+.pd-plugin-run__confirm {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.pd-plugin-run__confirm-hint {
+  margin: 0;
+  text-align: center;
+  color: var(--text-strong);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.pd-plugin-run__confirm-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.pd-plugin-run__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--term-muted);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 12px;
+}

@@ -1,0 +1,69 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pdd forward UserPromptSubmit",
+            "commandWindows": "pdd forward UserPromptSubmit",
+            "timeout": 5,
+            "statusMessage": "Notifying pets-driven"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pdd forward PreToolUse",
+            "commandWindows": "pdd forward PreToolUse",
+            "timeout": 5,
+            "statusMessage": "Notifying pets-driven"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pdd forward PostToolUse",
+            "commandWindows": "pdd forward PostToolUse",
+            "timeout": 5,
+            "statusMessage": "Notifying pets-driven"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pdd forward PermissionRequest",
+            "commandWindows": "pdd forward PermissionRequest",
+            "timeout": 5,
+            "statusMessage": "Notifying pets-driven"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pdd forward Stop",
+            "commandWindows": "pdd forward Stop",
+            "timeout": 5,
+            "statusMessage": "Notifying pets-driven"
+          }
+        ]
+      }
+    ]
+  }
+}

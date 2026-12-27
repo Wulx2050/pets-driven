@@ -1,0 +1,130 @@
+/* Trinket overlay window: a 64x64 transparent always-on-top square holding one
+   world item. Like the pet window it must not inherit the design-system's
+   painted body background. */
+
+html.item-window-document,
+html.item-window-document body {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.item-window {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  user-select: none;
+  /* The window is click-through natively (set_ignore_cursor_events); this keeps
+     the browser preview behaving the same way. */
+  pointer-events: none;
+}
+
+.item-window__halo,
+.item-window__glyph {
+  grid-area: 1 / 1;
+}
+
+.item-window__halo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(56 189 248 / 45%) 0%,
+    rgb(56 189 248 / 18%) 55%,
+    transparent 72%
+  );
+  animation: item-window-pulse 2.4s ease-in-out infinite;
+}
+
+.item-window__glyph {
+  font-size: 28px;
+  line-height: 1;
+  text-align: center;
+  filter: drop-shadow(0 2px 3px rgb(15 23 42 / 45%));
+  animation: item-window-bob 2.4s ease-in-out infinite;
+}
+
+/* A prop drawn as several of its glyph — the big hurdles, which are one cactus
+   doubled across or down. The grid is what makes the drawing the same shape as
+   the body the course hit-tests: two 28px cells are the 52-56px the doubled
+   body is, and they still sit inside the fixed 64px window. The variables are
+   set inline from the prop's own `span`; a prop without one keeps the single
+   glyph and never enters this rule. */
+.item-window__glyph:has(> span) {
+  display: grid;
+  grid-template-columns: repeat(var(--item-window-glyph-across, 1), 1fr);
+  grid-template-rows: repeat(var(--item-window-glyph-down, 1), 1fr);
+  /* Tighter than the glyphs' own line boxes, which carry more air than the
+     drawings do: at 1 the two cacti of a tall hurdle read as two cacti with a
+     gap between them rather than as one tall one. */
+  line-height: 0.86;
+}
+
+@keyframes item-window-pulse {
+  0%,
+  100% {
+    transform: scale(0.88);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes item-window-bob {
+  0%,
+  100% {
+    transform: translateY(2px);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item-window__halo,
+  .item-window__glyph {
+    animation: none;
+  }
+}
+
+/* A prop is a body, not a collectible. Its window is already being moved by the
+   simulation every tick it rolls, so the trinket's bob would be a second,
+   contradictory motion on top of that — and it needs no halo inviting a pick-up
+   that is not on offer. Slightly larger to fill the space the halo left. */
+/* The prop's drawing. Sized under the 64px window so a rolling ball never
+   touches its own window edge — the overlay is placed by rounding the body's
+   projected centre, so it can sit a pixel off, and a clipped rim reads as a
+   glitch far more than a pixel of drift does. */
+.item-window__art {
+  grid-area: 1 / 1;
+  display: block;
+  width: 52px;
+  height: 52px;
+  /* Belt and braces with the element's draggable={false}: an image a user can
+     peel off the desktop and drop into a download is not what grabbing the
+     ball is meant to do. */
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* A prop is the one overlay of this kind the user can grab, so unlike a trinket
+   its window is not click-through (see sync_item_windows) and the surface has
+   to take the pointer rather than let it fall past. `grab` is the affordance:
+   nothing else on the desktop says the ball can be picked up. */
+.item-window--prop {
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.item-window--prop:active {
+  cursor: grabbing;
+}

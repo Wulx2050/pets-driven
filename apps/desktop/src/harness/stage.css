@@ -1,0 +1,224 @@
+html.harness-overlay,
+html.harness-overlay body,
+html.harness-overlay #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  margin: 0;
+  background: transparent;
+  pointer-events: auto;
+}
+.room-stage * {
+  box-sizing: border-box;
+}
+.room-stage,
+.room-field {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+  background: transparent;
+  font-family: "Microsoft YaHei UI", sans-serif;
+}
+.room-stage [hidden] {
+  display: none;
+}
+.room-field,
+.room-actor,
+.room-art,
+.room-badge,
+.room-speech,
+.room-prop {
+  pointer-events: none;
+}
+.room-actor {
+  position: absolute;
+  will-change: transform;
+  transform-origin: bottom center;
+  left: 0;
+  top: 0;
+  contain: layout style;
+}
+.room-charm,
+.room-star {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 940;
+  pointer-events: none;
+}
+.room-art {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+.room-badge,
+.room-speech {
+  position: absolute;
+  z-index: 960;
+  width: max-content;
+  max-width: min(300px, 80vw);
+  font-size: 12px;
+  line-height: 1.35;
+  letter-spacing: 0.12px;
+  border-radius: 14px;
+  background: #132035ee;
+  box-shadow: 0 2px 10px #020d2526;
+  color: #f8fbff;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  white-space: nowrap;
+  left: 50%;
+  translate: -50% 0;
+}
+.room-badge {
+  padding: 3px 9px;
+  gap: 5px;
+  font-size: 11px;
+  border: 1px solid #ffffff24;
+  max-width: 230px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.room-badge:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--actor);
+  box-shadow: 0 0 6px var(--actor);
+  flex: none;
+}
+.room-badge[data-phase="waiting"] {
+  background: #81450af5;
+  border-color: #ffcd72;
+}
+.room-badge[data-phase="failed"] {
+  background: #922f48ed;
+  border-color: #fc93ac;
+}
+.room-badge[data-phase="done"] {
+  background: #0e695cef;
+}
+.room-badge[data-phase="thinking"]:before,
+.room-badge[data-phase="tool"]:before {
+  animation: room-dot 1s infinite alternate ease-in-out;
+}
+@keyframes room-dot {
+  to {
+    opacity: 0.4;
+    scale: 0.7;
+  }
+}
+.room-speech {
+  background: #fffffff7;
+  font-size: 13px;
+  color: #202738;
+  box-shadow: 0 4px 18px #04113032;
+  padding: 8px 13px;
+  line-height: 1.6;
+  border-bottom: 2px solid var(--actor);
+  border-radius: 16px 16px 16px 5px;
+}
+.room-prop {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  z-index: 710;
+  left: 0;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  text-align: center;
+  font-size: 24px;
+  line-height: 1;
+  color: white;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 22%, #fff, #a78af8 58%, #483879);
+  box-shadow: 0 2px 8px #29124c59;
+}
+.room-prop.ball {
+  width: 28px;
+  height: 28px;
+  font-size: 17px;
+  box-shadow:
+    0 2px 8px #29124c45,
+    inset 0 0 0 1.3px #ffffffaa;
+  background: radial-gradient(circle at 34% 20%, #fff5b9, #ff9b53 41%, #d35b37 80%);
+  text-shadow: 0 1px 4px #a63b1c;
+}
+.room-menu {
+  overflow-y: auto;
+  position: absolute;
+  z-index: 1300;
+  width: 158px;
+  box-sizing: border-box;
+  padding: 7px;
+  border-radius: 16px;
+  border: 1px solid #fff3;
+  background: #172339f7;
+  color: #fff;
+  box-shadow: 0 8px 28px #04132743;
+  font-size: 13px;
+}
+.room-menu-button,
+.room-menu-title {
+  font: inherit;
+  display: block;
+  appearance: none;
+  background: none;
+  color: inherit;
+  border: 0;
+  outline: 0;
+  padding: 8px 12px;
+  border-radius: 9px;
+  width: 100%;
+  text-align: left;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.room-menu-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #a9c5dc;
+  cursor: default;
+}
+.room-menu-button:hover {
+  background: #ffffff18;
+}
+.room-menu-button.dismiss {
+  color: #ffbbbf;
+}
+.room-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1700;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+
+.room-splash[data-compact="true"] {
+  border-radius: 18px;
+  box-shadow:
+    0 14px 58px #0008,
+    0 0 0 1px #ffffff35;
+}
+.room-custom {
+  overflow: hidden;
+  background: #0a0f1b;
+}
+.room-custom > span {
+  position: absolute;
+  right: 2.6%;
+  bottom: 4%;
+  color: #fff;
+  border-radius: 6px;
+  padding: 5px 10px;
+  background: #040817b5;
+  font:
+    13px / 1.4 "Microsoft YaHei UI",
+    sans-serif;
+}

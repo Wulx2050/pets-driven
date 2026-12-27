@@ -1,0 +1,416 @@
+.hh-shell .dm {
+  --stage: clamp(315px, min(52vh, 35vw), 558px);
+}
+.hh-shell .dm-tabs,
+.hh-shell .dm-privacy,
+.hh-shell .dm-who,
+.hh-shell .dm-bar,
+.hh-shell .dm-story > div,
+.hh-shell .dm-foot,
+.hh-shell .dm-corner,
+.hh-shell .dm-faces {
+  display: flex;
+  align-items: center;
+}
+.hh-shell .dm-tabs {
+  gap: 22px;
+  border-bottom: 1px solid var(--line);
+  margin: 0 0 21px;
+}
+.hh-shell .dm-tabs button {
+  position: relative;
+  font-weight: 500;
+  font-size: 14px;
+  color: #acb7ca;
+  padding: 4px 2px 15px;
+}
+.hh-shell .dm-tabs button[aria-pressed="true"] {
+  color: var(--aqua);
+}
+.hh-shell .dm-tabs button[aria-pressed="true"]::after {
+  position: absolute;
+  height: 2px;
+  background: var(--aqua);
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  content: "";
+}
+.hh-shell .dm-tabs button:hover {
+  color: white;
+}
+.hh-shell .dm-tabs small {
+  background: #ffffff0b;
+  border-radius: 6px;
+  padding: 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+.hh-shell .dm-privacy,
+.hh-shell .dm-who {
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  margin: -3px 0 18px;
+}
+.hh-shell .dm-privacy button {
+  color: #c3cfe3;
+  min-height: 28px;
+}
+.hh-shell .dm-privacy button:hover {
+  color: var(--aqua);
+}
+.hh-shell .dm-privacy .dm-check {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.hh-shell .dm-privacy button[aria-checked="true"] .dm-check {
+  background: var(--aqua);
+  color: #0a2b3b;
+}
+.hh-shell .dm-privacy div {
+  flex: 1;
+}
+.hh-shell .dm-who button {
+  border-radius: 8px;
+  background: #ffffff06;
+  color: #cdd5e5;
+  padding: 6px 15px;
+}
+.hh-shell .dm-who button[aria-pressed="true"] {
+  background: #93dbc826;
+  color: #a6efdb;
+}
+.hh-shell .dm-who > span {
+  margin-left: auto;
+  font-size: 12px;
+}
+.hh-shell .dm-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(224px, 23.5vw, 330px);
+  gap: 18px;
+  align-items: stretch;
+}
+.hh-shell .dm-screen,
+.hh-shell .dm-picks {
+  min-width: 0;
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #171e2e;
+  border: 1px solid #ffffff18;
+}
+.hh-shell .dm-cinema {
+  position: relative;
+  height: var(--stage);
+  background:
+    linear-gradient(180deg, #0d182226 0%, transparent 58%, #0810264a),
+    url("../observatory.png") center / cover;
+}
+.hh-shell .dm-cinema canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hh-shell .dm-corner {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  gap: 6px;
+}
+.hh-shell .dm-corner button {
+  padding: 0px 9px;
+  min-width: 32px;
+  height: 32px;
+  color: #e7f5fc;
+  font-size: 12px;
+  background: #0f1a2dcc;
+  border-radius: 10px;
+  border: 1px solid #ffffff26;
+}
+.hh-shell .dm-corner button:hover,
+.hh-shell .dm-corner button[aria-pressed="true"] {
+  color: var(--aqua);
+  background: #172c40;
+}
+.hh-shell .dm-subtitle,
+.hh-shell .dm-error {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 15px;
+  border-radius: 16px;
+  font-weight: 500;
+  font-size: 13px;
+  background: #0c1428ed;
+  color: #fbf3da;
+  box-shadow: 0 3px 15px #0003;
+  border: 1px solid #ffe3b42b;
+  white-space: nowrap;
+  max-width: 96%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hh-shell .dm-subtitle:empty {
+  display: none;
+}
+.hh-shell .dm-error {
+  bottom: 50%;
+}
+.hh-shell .dm-bar {
+  gap: 12px;
+  padding: 10px 17px;
+  border-bottom: 1px solid var(--line);
+  background: #111828;
+}
+.hh-shell .dm-bar button {
+  width: 28px;
+  height: 26px;
+  color: #e0e8f7;
+}
+.hh-shell .dm-bar button:hover {
+  color: var(--aqua);
+}
+.hh-shell .dm-bar input {
+  cursor: pointer;
+  min-width: 0;
+  flex: 1;
+  height: 6px;
+  accent-color: var(--aqua);
+}
+.hh-shell .dm-bar span {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: #c5d0df;
+}
+.hh-shell .dm-story {
+  padding: 17px 21px 19px;
+}
+.hh-shell .dm-story > div {
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.hh-shell .dm-story h2,
+.hh-shell .dm-blank h2 {
+  font-size: 19px;
+  font-weight: 630;
+}
+.hh-shell .dm-story span {
+  color: var(--aqua);
+  font-size: 12px;
+}
+.hh-shell .dm-story p,
+.hh-shell .dm-blank p {
+  color: #b2c0d5;
+  line-height: 1.8;
+  font-size: 13px;
+  margin-top: 8px;
+}
+.hh-shell .dm-screen.dm-large {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  background: #0d1320;
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.hh-shell .dm-large .dm-cinema {
+  flex: 1;
+  min-height: 0;
+  background-size: 100% 100%;
+}
+.hh-shell .dm-large .dm-story {
+  display: none;
+}
+.hh-shell .dm-large .dm-subtitle {
+  font-size: 16px;
+}
+.hh-shell .dm-picks {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #3c4e69 transparent;
+  padding: 5px;
+  max-height: calc(var(--stage) + 157px);
+}
+.hh-shell .dm-picks button {
+  width: 100%;
+  padding: 10px 10px;
+  gap: 10px;
+  border-radius: 12px;
+  justify-content: start;
+  text-align: left;
+  font-size: 13px;
+  color: #dce6f7;
+  min-height: 53px;
+}
+.hh-shell .dm-picks button:hover {
+  background: #ffffff07;
+}
+.hh-shell .dm-picks button[aria-pressed="true"] {
+  background: #7bdbcb1a;
+  color: #a5efde;
+}
+.hh-shell .dm-picks button > span:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+}
+.hh-shell .dm-picks :where(button) > svg {
+  flex-shrink: 0;
+  color: #93a0b8;
+}
+.hh-shell .dm-picks :where(button[aria-pressed="true"]) > svg {
+  color: var(--aqua);
+}
+.hh-shell .dm-picks strong,
+.hh-shell .dm-picks small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+.hh-shell .dm-picks small {
+  font-size: 11.5px;
+  color: #9dadc4;
+  line-height: 1.8;
+}
+.hh-shell .dm-picks small.dm-order {
+  width: 22px;
+  font-size: 14px;
+  color: #9db3cb;
+  font-variant-numeric: tabular-nums;
+}
+.hh-shell .dm-faces {
+  min-width: 36px;
+  justify-content: center;
+}
+.hh-shell .dm-faces > span {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: 1.5px solid #172235;
+  overflow: hidden;
+  position: relative;
+}
+.hh-shell .dm-faces > span + span {
+  margin-left: -18px;
+}
+.hh-shell .dm-faces img {
+  position: absolute;
+  height: 435%;
+  width: auto;
+  top: -6%;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: none;
+}
+.hh-shell .dm-foot {
+  font-size: 12px;
+  color: var(--muted);
+  gap: 7px;
+  margin: 17px 0 0;
+  line-height: 1.8;
+}
+.hh-shell .dm-foot svg {
+  flex-shrink: 0;
+}
+.hh-shell .dm-blank {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  min-height: var(--stage);
+  border-radius: 16px;
+  background:
+    linear-gradient(#0c142dbd, #0c122ad4),
+    url("../observatory.png") center / cover;
+}
+.hh-shell .dm-blank > div {
+  max-width: 365px;
+  padding: 20px;
+}
+.hh-shell .dm-blank svg {
+  color: var(--aqua);
+  margin-bottom: 13px;
+}
+@media (max-width: 960px) {
+  .hh-shell .dm-layout {
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr) 195px;
+  }
+  .hh-shell .dm-picks button {
+    gap: 7px;
+    padding: 11px 5px;
+  }
+  .hh-shell .dm-story > div {
+    gap: 6px;
+  }
+  .hh-shell .dm-story {
+    padding: 13px 15px;
+  }
+  .hh-shell .dm-story span {
+    font-size: 11px;
+  }
+  .hh-shell .dm-bar {
+    gap: 7px;
+    padding: 9px 12px;
+  }
+  .hh-shell .dm-faces > span {
+    width: 30px;
+    height: 30px;
+  }
+  .hh-shell .dm-faces > span + span {
+    margin-left: -17px;
+  }
+  .hh-shell .dm-picks :where(button) > svg {
+    display: none;
+  }
+  .hh-shell .dm-tabs {
+    gap: 14px;
+  }
+}
+@media (max-width: 810px) {
+  .hh-shell .dm-layout {
+    grid-template-columns: 1fr;
+  }
+  .hh-shell .dm-picks {
+    max-height: 218px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hh-shell .dm {
+    --stage: clamp(255px, 40vh, 375px);
+  }
+  .hh-shell .dm-tabs button {
+    font-size: 13px;
+  }
+  .hh-shell .dm-who button {
+    padding: 6px 11px;
+  }
+  .hh-shell .dm-who {
+    gap: 6px;
+  }
+}
+@media (max-height: 700px) and (min-width: 811px) {
+  .hh-shell .dm {
+    --stage: clamp(243px, 46vh, 310px);
+  }
+  .hh-shell .dm-story {
+    padding: 11px 15px;
+  }
+  .hh-shell .dm-tabs {
+    margin-bottom: 13px;
+  }
+  .hh-shell .dm-tabs button {
+    padding-bottom: 11px;
+  }
+  .hh-shell .dm-picks {
+    max-height: calc(var(--stage) + 141px);
+  }
+}

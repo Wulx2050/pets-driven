@@ -1,0 +1,156 @@
+.pd-main {
+  position: relative;
+  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--surface-app);
+  font-family: var(--font-body);
+  color: var(--text-body);
+}
+
+.pd-main__dots {
+  background-image: radial-gradient(var(--ink-200) 1.4px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+
+.pd-main__header {
+  position: relative;
+  z-index: 30;
+  flex: none;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 26px;
+  border-bottom: 1px solid var(--border-soft);
+  background: rgba(255, 252, 253, 0.7);
+  backdrop-filter: blur(8px);
+}
+
+.pd-main__body {
+  position: relative;
+  z-index: 6;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.pd-home {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pd-home__fan {
+  position: relative;
+  flex: none;
+  height: 300px;
+  z-index: 4;
+}
+
+/* One chip per deployed pet, so this row is the only part of the home column
+   that grows without bound. The column is centered inside `.pd-home`, which
+   clips instead of scrolling, so an uncapped row spills equally out of both
+   ends: with 31 pets the "my pack" eyebrow already sat above the top of the
+   screen, unreachable, and further rows walk the Add-a-pet button up after it.
+   Cap it against the viewport and scroll it in place, the same treatment the
+   adopt flow's folder list gets. The reserve covers the rest of the column plus
+   the fan below it; the floor keeps a usable row on short windows. */
+.pd-home__field {
+  display: flex;
+  align-items: center;
+  align-content: start;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 14px;
+  max-width: 680px;
+  max-height: max(74px, calc(100vh - 620px));
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.pd-home--dragging,
+.pd-home--hovered {
+  overflow: visible;
+}
+
+.pd-home--dragging .pd-home__fan,
+.pd-home--hovered .pd-home__fan {
+  z-index: 40;
+}
+
+.pd-home__fan-card {
+  position: absolute;
+  bottom: -40px;
+  /* Set from FAN_CARD_WIDTH in home-fan-layout.ts, which sizes the fan's spread
+     around this width — the fallback only covers a card rendered outside the
+     fan container. Keep the two in step by editing the constant, not this. */
+  width: var(--pd-fan-card-width, 224px);
+  transform-origin: bottom center;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+  cursor: pointer;
+}
+
+/* Named distinctly from the design-system's `.pd-toast` component class, which
+   is loaded app-wide via the DS barrel and sets `position: relative`. Sharing
+   the name let the DS rule override this one, dropping the toast into normal
+   flow so it drifted with the card content above it. */
+.pd-app-toast {
+  position: fixed;
+  left: 50%;
+  top: 28px;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 11px 20px;
+  box-shadow: var(--shadow-xl);
+}
+
+.pd-app-toast__label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+/* The settings screen's own styles live in settings-section.css beside it. */
+
+.pd-home__fan-card--dragging {
+  transition: none;
+  cursor: grabbing;
+}
+
+/* In-field status dot. The working variant pulses a soft ring so an actively
+   working pet reads as "busy" at a glance, distinct from a static idle dot. */
+.pd-field-dot--working {
+  animation: pd-field-dot-pulse 1.6s ease-out infinite;
+}
+
+@keyframes pd-field-dot-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--sky-300) 60%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-field-dot--working {
+    animation: none;
+  }
+}

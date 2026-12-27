@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Pets Driven Home",
+  "identifier": "local.petsdriven.harnesshome",
+  "build": {
+    "beforeDevCommand": "node ../../scripts/stage-cli.mjs && pnpm run dev:tauri",
+    "beforeBuildCommand": "pnpm run build:playground && node ../../scripts/stage-cli.mjs",
+    "devUrl": "http://localhost:1420",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "桌宠共居 · Pets Driven",
+        "width": 1092,
+        "height": 752,
+        "minWidth": 870,
+        "minHeight": 635,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": ["$HOME/.codex/pets/**/*"]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": false,
+    "targets": ["nsis"],
+    "resources": {
+      "../../../plugins": "plugins",
+      "../../../pets": "pets"
+    },
+    "externalBin": ["binaries/pdd"],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "installerHooks": "installer-hooks.nsh"
+      }
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  },
+  "plugins": {}
+}

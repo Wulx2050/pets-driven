@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = [
+    "apps/desktop/src-tauri",
+    "crates/pets-driven-core",
+    "crates/pets-driven-fs",
+    "crates/pets-driven-git",
+    "crates/pets-driven-protocol",
+    "crates/pets-driven-cli",
+]
+
+# The desktop Tauri binary and any future CLI both depend on shared Rust
+# modules under `crates/`, never on each other. See PET-34 and ARCHITECTURE.md.

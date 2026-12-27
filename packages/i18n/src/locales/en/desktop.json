@@ -1,0 +1,1694 @@
+{
+  "common": {
+    "noNote": "No note yet",
+    "yourPet": "Your pet",
+    "back": "Back"
+  },
+  "petAssets": {
+    "chosen": "Chosen"
+  },
+  "nav": {
+    "home": "Home",
+    "terminal": "Terminal",
+    "settings": "Settings",
+    "debug": "Debug",
+    "onDesktop": "{{n}} on the desktop",
+    "showAll": "Show all",
+    "hideAll": "Hide all",
+    "place": "Place",
+    "placeHint": "Put something on the desktop for the pets"
+  },
+  "place": {
+    "title": "Place on the desktop",
+    "lead": "Things that are not pets. The pets notice them, walk over, and decide what to do about them.",
+    "noPets": "Send a pet to the desktop first — there is no floor to put anything on until one is out.",
+    "place": "Place",
+    "clear": "Clear",
+    "onDesktop": "{{n}} on the desktop",
+    "treat": {
+      "name": "Treat",
+      "note": "Wings or claws, picked at random. A pet walks over to collect it and borrows the ability for a minute, then it wears off."
+    },
+    "ball": {
+      "name": "Ball",
+      "note": "Stays until you clear it. Pets kick it and chase it, and you can throw it around yourself."
+    }
+  },
+  "worktree": {
+    "title": "New worktree",
+    "lead": "A branch of {{name}}'s folder, checked out in a folder of its own — with a pet of its own in it to show what the agent is doing there.",
+    "repo": "Repository",
+    "repoPlaceholder": "The project to branch from",
+    "browse": "Browse",
+    "branch": "Branch",
+    "base": "Start the branch at",
+    "baseHint": "Leave empty to start at the repository's current HEAD.",
+    "willLandIn": "The worktree will be created in",
+    "previewHint": "Name a repository and a branch to see where the folder goes.",
+    "newBranch": "A new branch, created for this worktree.",
+    "existingBranch": "This branch already exists and will be checked out as it stands.",
+    "occupied": "That folder already holds files. Pick another branch name, or clear the folder.",
+    "existing": "Worktrees already in this repository ({{n}})",
+    "detached": "detached",
+    "cancel": "Cancel",
+    "create": "Create",
+    "creating": "Creating…",
+    "created": "The worktree is ready and its pet has moved in.",
+    "petFailed": "The folder was created, but no pet could be adopted for it: {{reason}}",
+    "another": "Make another",
+    "done": "Done"
+  },
+  "terminal": {
+    "defaultFolder": "Default folder",
+    "restart": "New terminal",
+    "exited": "[process exited]",
+    "unavailable": "The in-app terminal is only available in the desktop app.",
+    "reviewHint": "The command is typed in below, not run yet. Read it over, then press Enter in the terminal to run it.",
+    "confirmClose": {
+      "hint": "The command has started. Closing now stops it partway.",
+      "keep": "Keep it open",
+      "close": "Close anyway"
+    },
+    "onboarding": {
+      "showTips": "Tips",
+      "next": "Next",
+      "start": "Get started",
+      "skip": "Don't show again",
+      "close": "Close",
+      "copyHint": "Click to copy",
+      "copied": "Copied!",
+      "skills": {
+        "hatch": {
+          "title": "Hatch a pet",
+          "blurb": "Creates and registers a pet suited to the current folder. Start here.",
+          "example": "/pets-driven:hatch analyse the projects under ~/projects and hatch a fitting pet for each"
+        },
+        "bring": {
+          "title": "Bring a project in",
+          "blurb": "Clones a remote repo or adds a worktree from a local one, so your pet has something to work on.",
+          "example": "/pets-driven:bring github.com/acme/web into this folder and connect it to the pet"
+        },
+        "carry": {
+          "title": "Hand off to the next agent",
+          "blurb": "Summarises what was done and where it lives (worktree, branch) so the next agent can pick it up.",
+          "example": "/pets-driven:carry summarise this work so another agent can continue it"
+        }
+      }
+    }
+  },
+  "home": {
+    "eyebrow": "Your pack",
+    "greeting": "Hello,",
+    "greetings": {
+      "morning": [
+        "Good morning,",
+        "Rise and shine,",
+        "Morning,",
+        "Off to a fresh start,",
+        "Have a great day,"
+      ],
+      "afternoon": [
+        "Good afternoon,",
+        "Hope your day's going well,",
+        "Afternoon,",
+        "Keep it up this afternoon,",
+        "Had lunch yet,"
+      ],
+      "evening": [
+        "Good evening,",
+        "Winding down for the day,",
+        "Evening,",
+        "Nice work today,",
+        "Lovely evening,"
+      ],
+      "night": [
+        "Working late,",
+        "Burning the midnight oil,",
+        "Still up,",
+        "Cozy night,",
+        "Don't overdo it,"
+      ]
+    },
+    "greetingName": "Trainer!",
+    "addPet": "Add a pet",
+    "addPetHint": "Bring a new pet into the pack and give it a job.",
+    "inField": "In the field",
+    "openDetails": "Open {{name}}'s details"
+  },
+  "tray": {
+    "open": "Open",
+    "quit": "Quit"
+  },
+  "settings": {
+    "title": "Settings",
+    "terminal": "Shell",
+    "terminalDesc": "What the in-app terminal spawns, and what wraps the command so the window stays open after the agent exits. A terminal of your own already has a shell configured, so this is rarely worth changing.",
+    "command": "Command",
+    "commandPlaceholder": "claude --resume",
+    "petSourcesTitle": "Pets folder",
+    "petSourcesDesc": "The folder scanned for pet packs. With no folder set, only the built-in pets show.",
+    "noPetFolder": "No folder set",
+    "noPetFolderHint": "No pet folder is set",
+    "changePetFolder": "Use a different folder",
+    "openPetFolder": "Open in Explorer",
+    "clearPetFolder": "Clear folder",
+    "language": "Language",
+    "languageDesc": "Choose the language for the Pets-Driven interface.",
+    "appearance": "Appearance",
+    "appearanceDesc": "Use a light or dark theme, or follow your system.",
+    "petWindowMode": "Pet windows",
+    "petWindowModePerPet": "One window per pet",
+    "petWindowModeSingle": "One shared window",
+    "petWindowModePerPetDesc": "Every pet gets its own always-on-top window, so each one layers against your other windows on its own.",
+    "petWindowModeSingleDesc": "All your pets share one see-through window over the whole desktop. Lighter with a big roster, but they layer as one.",
+    "quietMode": "Quiet mode",
+    "quietModeOff": "Off",
+    "quietModeQuiet": "Quiet",
+    "quietModeStill": "Still",
+    "quietModeOffDesc": "Your pets live their ordinary life: they chatter, they wander, they play with each other.",
+    "quietModeQuietDesc": "Your pets stop talking — no idle lines, no chatting with each other, no answering back when you pet them. They still move, and they still report what your agent is doing.",
+    "quietModeStillDesc": "Quiet, and your pets also stay exactly where they are. You can still pick one up, and they still report what your agent is doing.",
+    "petVoice": "Pet voices",
+    "petVoiceDesc": "Control audible Animalese for every pet. Speech bubbles are shown even when voices are muted.",
+    "petVoiceMuted": "Mute all pet voices",
+    "petVoiceVolume": "Master volume",
+    "petVoiceTaskStarted": "Speak when work starts",
+    "petVoiceIdle": "Speak idle thoughts",
+    "petVoiceSocial": "Speak pet conversations",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "accentColor": "App accent color",
+    "accentColorDesc": "The color used across the app for highlights and active states.",
+    "agentConnection": "Agent connection",
+    "agentConnectionDesc": "Connect Claude Code and Codex so your pets react while agents work.",
+    "defaultTerminal": "Default terminal",
+    "defaultTerminalDesc": "The shell the in-app terminal opens, detected from your system. Pick “System default” to follow COMSPEC / SHELL.",
+    "defaultTerminalSystem": "System default",
+    "resetAll": "Reset",
+    "resetAllDesc": "Put every setting back to its default, or remove all your pets and start over from the welcome screen.",
+    "resetAllAction": "Reset all settings",
+    "resetAllConfirmTitle": "Reset every setting?",
+    "resetAllConfirmHint": "Terminal, pets folder, appearance and language go back to their defaults. Your pets, their folders and their looks are not touched.",
+    "resetAllCancel": "Keep my settings",
+    "resetAllConfirm": "Yes, reset settings",
+    "resetPetsAction": "Reset all pets",
+    "resetPetsConfirmTitle": "Remove every pet?",
+    "resetPetsConfirmHint": "All your pets, their watch folders and their looks are deleted, and the app returns to the welcome screen. This cannot be undone.",
+    "resetPetsCancel": "Keep my pets",
+    "resetPetsConfirm": "Yes, remove every pet",
+    "commandDesc": "The line typed into the terminal when you double-click a pet, run in that pet's working folder.",
+    "sectionsLabel": "Settings categories",
+    "sectionTerminal": "Terminal",
+    "sectionTerminalDesc": "The shell your pets open and the command they run.",
+    "sectionAgent": "Agent",
+    "sectionAgentDesc": "Let your coding agents tell your pets what they are up to.",
+    "sectionPets": "Pets",
+    "sectionPetsDesc": "Where pets come from, and how they sit on your desktop.",
+    "sectionAppearance": "Appearance",
+    "sectionAppearanceDesc": "How the app looks and which language it speaks.",
+    "sectionUpdates": "Updates",
+    "sectionUpdatesDesc": "Your installed version and signed app updates.",
+    "appVersion": "Pets Driven",
+    "appVersionDesc": "Check for a newer signed release and install it without downloading the setup file yourself.",
+    "currentVersion": "Version {{version}}",
+    "developmentVersion": "Development build",
+    "versionLoading": "Reading version information…",
+    "updateReady": "Updates are checked only when you ask.",
+    "updateCheck": "Check for updates",
+    "updateChecking": "Checking for updates…",
+    "updateUpToDate": "You're up to date.",
+    "updateAvailable": "Version {{version}} is available.",
+    "updateInstall": "Download and install",
+    "updateDownloading": "Downloading the update…",
+    "updateDownloadingPercent": "Downloading the update… {{percent}}%",
+    "updateDownloadProgress": "Update download progress",
+    "updateInstalling": "Installing the update…",
+    "updateRestartWarning": "Installing closes Pets Driven, including any terminals open inside it. Save unfinished terminal work first.",
+    "updateReleaseNotes": "Release notes",
+    "updateFailed": "The update could not be completed.",
+    "updateRetry": "Try again",
+    "sectionReset": "Reset",
+    "sectionResetDesc": "Start over — settings, pets, or both.",
+    "worktreeFolderTitle": "Worktree folder",
+    "worktreeFolderDesc": "Where a new worktree is made. Leave it unset and each one lands beside the repository it branches from. `pdd worktree` uses this too.",
+    "noWorktreeFolder": "Beside each repository",
+    "noWorktreeFolderHint": "A worktree of D:\\work\\proj lands in D:\\work\\proj-worktrees",
+    "clearWorktreeFolder": "Use each repository",
+    "changeWorktreeFolder": "Choose a folder",
+    "openWorktreeFolder": "Open folder",
+    "terminalApp": "Terminal",
+    "terminalAppDesc": "The terminal a pet's session opens in. Pick one that is installed, or write the command line for any other.",
+    "defaultTerminalApp": "System default (Windows Terminal, else a plain console)",
+    "customTerminalApp": "Custom command line",
+    "terminalLaunchLine": "Terminal command line",
+    "terminalLaunchPlaceholder": "wezterm-gui start --cwd {cwd} -- {command}",
+    "terminalLaunchHint": "{cwd} is the pet's folder, {command} the line below. Anything else is passed to the terminal as typed.",
+    "advanced": "Advanced",
+    "launchPreview": "What gets launched"
+  },
+  "hook": {
+    "summary": {
+      "listening": "your pets are following along.",
+      "pending": "getting the connection ready.",
+      "error": "your pets can't see the work. Try restarting the app."
+    },
+    "lastSignal": {
+      "none": "Last signal: nothing has arrived yet",
+      "received": "Last signal: {{event}} · {{when}} · {{n}} received",
+      "unnamedEvent": "unnamed event",
+      "justNow": "just now",
+      "secondsAgo": "{{n}}s ago",
+      "minutesAgo": "{{n}}m ago",
+      "hoursAgo": "{{n}}h ago",
+      "daysAgo": "{{n}}d ago"
+    },
+    "diagnostics": {
+      "title": "Connection details",
+      "endpoint": "Endpoint",
+      "endpointUnknown": "not available outside the desktop app",
+      "errorLabel": "Error",
+      "sendTest": "Send a test event",
+      "testing": "Sending…",
+      "recent": "Recent traffic",
+      "rejected": "{{n}} turned away",
+      "empty": "Nothing has reached the app yet."
+    }
+  },
+  "claudePlugin": {
+    "title": "Claude Code plugin",
+    "checking": "Checking Claude Code…",
+    "install": "Install",
+    "installing": "Working…",
+    "reinstall": "Reinstall",
+    "uninstall": "Remove",
+    "retry": "Try again",
+    "installed": "Installed",
+    "installedVersion": "Installed · v{{version}}",
+    "installedHint": "Claude Code reports agent activity to your pets.",
+    "notInstalledHint": "Install the plugin so your pets react while agents work.",
+    "cliMissing": "Claude Code CLI not found. Install Claude Code first, then come back.",
+    "error": "Something went wrong talking to Claude Code.",
+    "run": {
+      "install": "Install the plugin",
+      "uninstall": "Remove the plugin",
+      "close": "Close"
+    }
+  },
+  "codexPlugin": {
+    "title": "Codex plugin",
+    "checking": "Checking Codex…",
+    "install": "Install",
+    "installing": "Working…",
+    "reinstall": "Reinstall",
+    "uninstall": "Remove",
+    "retry": "Try again",
+    "installed": "Installed",
+    "installedVersion": "Installed · v{{version}}",
+    "installedHint": "Codex is connected. In a new thread, open /hooks and trust the pets-driven hooks.",
+    "notInstalledHint": "Install the plugin so your pets react while Codex works.",
+    "cliMissing": "Codex CLI not found. Install Codex first, then come back.",
+    "error": "Something went wrong talking to Codex.",
+    "hookTrustHint": "In a new Codex thread, open /hooks and trust the pets-driven hooks.",
+    "run": {
+      "install": "Install the plugin",
+      "uninstall": "Remove the plugin",
+      "close": "Close"
+    }
+  },
+  "edit": {
+    "back": "Back to the pack",
+    "name": "Name",
+    "personality": "Personality",
+    "voice": "Voice",
+    "voiceMuted": "Mute this pet",
+    "voicePitch": "Pitch",
+    "voicePreview": "Preview voice",
+    "voiceRandomize": "Randomize pitch",
+    "voiceHint": "Preview is always audible, even while this pet or all voices are muted.",
+    "look": "Look",
+    "lookHint": "Pick another installed look. Your pet keeps its name, folder and personality.",
+    "lookEmpty": "No installed looks to switch to yet.",
+    "animation": "Animation",
+    "animationHint": "Pick a move to play it on the card.",
+    "animationStates": {
+      "idle": "Idle",
+      "running-right": "Running right",
+      "running-left": "Running left",
+      "waving": "Waving",
+      "jumping": "Jumping",
+      "failed": "Stuck",
+      "waiting": "Waiting",
+      "running": "Working",
+      "review": "Reviewing"
+    },
+    "swapRunningDirections": "Swap running left/right",
+    "swapRunningDirectionsHint": "For a look whose spritesheet draws the two running rows the other way round.",
+    "workingFolder": "Working folder",
+    "chooseFolder": "Choose a folder…",
+    "clearFolder": "Clear folder",
+    "openFolder": "Open in Explorer",
+    "agent": "Agent",
+    "agentDefault": "Default",
+    "agents": {
+      "claude": "Claude Code",
+      "codex": "Codex"
+    },
+    "agentHint": "Which agent this pet opens when you start a session. Default follows the launch command in Settings.",
+    "note": "Note",
+    "notePlaceholder": "Add a note about this pet…",
+    "deletePet": "Delete pet",
+    "done": "Done",
+    "newWorktree": "New worktree from this folder"
+  },
+  "debug": {
+    "title": "Developer tools",
+    "devOnly": "dev only",
+    "subtitle": "Fixtures and playground actions, kept out of the everyday flow."
+  },
+  "onboarding": {
+    "pageAria": "Pet onboarding",
+    "goHome": "Go to home",
+    "wordmarkAlt": "Pets-Driven",
+    "exit": "Exit onboarding",
+    "step": "Step {{step}} / {{total}}",
+    "back": "← Back",
+    "chooseEyebrow": "Choose a look",
+    "chooseTitle": "Who's joining the pack?",
+    "chooseLede": "These are the looks installed on this machine — you can fetch more anytime.",
+    "refresh": "Refresh looks",
+    "search": "Search looks",
+    "openTerminal": "Open terminal",
+    "terminalTitle": "Petdex terminal",
+    "terminalHint": "Run a command like `npx petdex install boba` to add a pet right here. New pets show up when you close this.",
+    "searchPlaceholder": "Find a pet",
+    "noMatches": "No pets match your search.",
+    "petdexCta": "Want more looks? Install pets from Petdex.",
+    "openPetdex": "Open Petdex",
+    "emptyTitle": "No pet looks installed yet.",
+    "emptyLede": "We couldn't find any pet packs in the default folder. Choose the folder where Petdex installs your pets, or install one and refresh.",
+    "emptyChooseFolder": "Choose a Petdex folder",
+    "emptyChooseFolderHint": "Pick the folder your pets are installed in — its packs will show up here.",
+    "emptyStepsLabel": "Ways to get your first pet",
+    "emptyInstallTitle": "Install from Petdex",
+    "emptyInstallDesc": "Run this in your terminal to fetch a pet look, then come back and refresh.",
+    "emptyRefreshTitle": "Refresh after installing",
+    "emptyRefreshDesc": "Already installed a pet? Reload the list to pick it here.",
+    "browsePetdex": "Browse Petdex",
+    "changeFolder": "Use a different folder",
+    "sourceFoldersLabel": "Pets folder",
+    "continue": "Continue →",
+    "profileEyebrow": "Name & personality",
+    "profileTitle": "Say hello to your pet.",
+    "petName": "Pet name",
+    "petNamePlaceholder": "Otto",
+    "personality": "Personality",
+    "looksGood": "Looks good →",
+    "folderEyebrow": "Watch folder",
+    "folderTitle": "Which folder should {{name}} watch?",
+    "folderLede": "Registering a folder is the moment your pet comes to life. One pet watches one folder.",
+    "folderOptionalHint": "Optional — you can choose or change the folder later from the pet's settings.",
+    "folderWatchedBy": "{{name}} watches this",
+    "chooseAnother": "Choose another folder…",
+    "chooseAnotherHint": "Browse your machine, or create a new one",
+    "adopt": "Hatch it here →",
+    "adoptNoFolder": "Hatch now, pick a folder later →",
+    "summaryWatchesNone": "No folder yet",
+    "occupiedError": "That folder is already home to {{name}}. One pet watches one folder.",
+    "anotherPet": "another pet",
+    "doneIsHome": "{{name}} is home",
+    "doneTitle": "Resting until you deploy.",
+    "summaryPet": "Pet",
+    "summaryWatches": "Watches",
+    "openApp": "Open Pets-Driven →",
+    "addAnother": "Add another pet"
+  },
+  "setupWizard": {
+    "pageAria": "Pets-Driven setup",
+    "skipAll": "Skip all",
+    "skip": "Skip",
+    "skipForNow": "Skip setup for now",
+    "skipAppearance": "I'll style it later",
+    "skipPetsFolder": "I'll add folders later",
+    "continue": "Continue →",
+    "checklist": {
+      "welcome": {
+        "title": "Get started",
+        "desc": "Welcome to your den"
+      },
+      "appearance": {
+        "title": "Appearance",
+        "desc": "Theme · color"
+      },
+      "petsFolder": {
+        "title": "Pets folder",
+        "desc": "Where pets live"
+      },
+      "plugin": {
+        "title": "Plugin",
+        "desc": "Connect your agent"
+      }
+    },
+    "guideName": {
+      "cato": "Cato",
+      "otto": "Otto",
+      "fenn": "Fenn",
+      "mochi": "Mochi"
+    },
+    "guideWelcome": "I'll walk you through it.",
+    "guideAppearance": "Dress the place up.",
+    "guidePetsFolder": "I'll fetch the pack.",
+    "guidePlugin": "Last one — let's connect.",
+    "guideDone": "All done — nice work.",
+    "welcomeEyebrow": "Welcome to Pets-Driven",
+    "welcomeTitle": "A little household of AI agents.",
+    "welcomeLede": "Four quick steps and your pets come to life whenever your coding agent works. Everything stays on your machine.",
+    "welcomeFineprint": "Takes about a minute · nothing leaves your machine",
+    "getStarted": "Get started →",
+    "appearanceEyebrow": "Appearance",
+    "appearanceTitle": "Make it yours.",
+    "appearanceLede": "Change any of this later in Settings.",
+    "petsFolderEyebrow": "Pets folder",
+    "petsFolderTitle": "Let's bring home some pets.",
+    "petsFolderLede": "New pets load from this folder.",
+    "openPetFolder": "Open in Explorer",
+    "clearPetFolder": "Clear folder",
+    "petsFolderScanning": "Looking for pet looks…",
+    "petsFolderFound": "{{count}} looks found — new installs show up here instantly",
+    "petsFolderCount": "{{count}} found",
+    "petsFolderEmpty": "This folder is empty. Start with the default pets or find a new one.",
+    "petsFolderReady": "{{count}} pet looks ready",
+    "petsFolderMore": "Want more pets?",
+    "petdexBrowse": "Browse Petdex",
+    "selectPetFolder": "Choose folder",
+    "petFolderSelectLabel": "Pet folder location",
+    "petFolderChange": "Change…",
+    "petFolderNoSelection": "No folder selected",
+    "petFolderNoSelectionHint": "Choose where installed pets should be loaded from.",
+    "petFolderBrowse": "Choose another folder…",
+    "petFolderOption": {
+      "petdex": "Petdex default",
+      "codex": "Codex",
+      "custom": "Custom folder"
+    },
+    "copyDefaultPets": "Copy default pets to this folder",
+    "copyingDefaultPets": "Copying…",
+    "petdexAddViaTerminal": "Add pets from the terminal",
+    "pluginEyebrow": "Connect your agent",
+    "pluginTitle": "Install the plugin.",
+    "pluginLede": "Pick the agent your pets react to, then connect.",
+    "claudeName": "Claude",
+    "claudeSubtitle": "Claude Code",
+    "claudeConnected": "Claude connected",
+    "claudeNotConnected": "Claude not connected yet",
+    "codexName": "Codex",
+    "codexConnected": "Codex connected",
+    "codexNotConnected": "Codex not connected yet",
+    "connectLater": "I'll connect later",
+    "finish": "Finish →",
+    "doneEyebrow": "All set ✨",
+    "doneTitle": "Your den is ready.",
+    "createFirstPet": "Create your first pet →",
+    "goToHome": "Go to home",
+    "petsFolderPreviewLabel": "Installed looks",
+    "pluginTerminalLabel": "Live terminal",
+    "pluginTerminalHint": "Connecting an agent? Run the install command right here and watch it happen."
+  },
+  "personality": {
+    "role": "Pet",
+    "playful": {
+      "title": "Playful",
+      "blurb": "First to play, last to nap. Explores every corner of the screen."
+    },
+    "attentive": {
+      "title": "Attentive",
+      "blurb": "Sticks close and checks in often. Loves reporting back to you."
+    },
+    "reserved": {
+      "title": "Reserved",
+      "blurb": "Quiet and careful. Prefers a cozy spot and steady work."
+    },
+    "curious": {
+      "title": "Curious",
+      "blurb": "Investigates every odd corner, then comes back with findings."
+    },
+    "steady": {
+      "title": "Steady",
+      "blurb": "Calm, consistent, and hard to rattle. Keeps the rhythm smooth."
+    },
+    "feisty": {
+      "title": "Feisty",
+      "blurb": "Spirited and quick to bristle. Proud, scrappy, and always up for a challenge."
+    },
+    "gentle": {
+      "title": "Gentle",
+      "blurb": "Warm and unhurried. Drifts your way and stays close without fuss."
+    },
+    "mischievous": {
+      "title": "Mischievous",
+      "blurb": "Unpredictable and impulsive. You never quite know what it'll do next."
+    },
+    "lazy": {
+      "title": "Lazy",
+      "blurb": "Barely moves. Perfectly content to just exist in one cozy spot."
+    },
+    "zen": {
+      "title": "Zen",
+      "blurb": "Unhurried and unflappable. Moves with quiet purpose, never in a rush."
+    },
+    "aloof": {
+      "title": "Aloof",
+      "blurb": "Keeps to itself. Slow to warm up, and usually waves off company."
+    },
+    "skittish": {
+      "title": "Skittish",
+      "blurb": "Spooks at the slightest thing. Darts around, then bolts when a friend comes near."
+    },
+    "shrewd": {
+      "title": "Shrewd",
+      "blurb": "Cool and calculating. Reads the room, plays its own angles, and is never caught off guard."
+    }
+  },
+  "contextMenu": {
+    "cardAria": "Pet Context Menu",
+    "petSettings": "Pet settings",
+    "settingsAria": "Settings for {{name}}",
+    "writeNote": "Write a note",
+    "chooseFolder": "Choose folder",
+    "muteVoice": "Mute voice",
+    "unmuteVoice": "Unmute voice",
+    "sendHome": "Send home",
+    "closeMenu": "Close menu",
+    "noteAria": "Note to {{name}}",
+    "noteHeader": "Note to {{name}}",
+    "notePlaceholder": "Type a note…",
+    "cancel": "Cancel",
+    "save": "Save",
+    "findTerminal": "Find terminal",
+    "gameMode": "Game mode",
+    "gameWatch": "Watch the agent",
+    "gameWatchNote": "Its tool calls are the obstacles",
+    "gamePractice": "Practice run",
+    "gamePracticeNote": "A steady course you play yourself",
+    "gameStop": "End game mode",
+    "newWorktree": "New worktree",
+    "worktreeAria": "New worktree from {{name}}'s folder",
+    "worktreeHeader": "Branch this folder",
+    "worktreePlaceholder": "feat/login",
+    "worktreeCreate": "Create"
+  },
+  "petWindow": {
+    "connectPrompt": "Click the terminal window to connect",
+    "connectedTo": "Connected to {{title}}",
+    "connectCancelled": "Nothing connected",
+    "noteBadgeAria": "Has a note",
+    "countdownAria": "Round starting",
+    "game": {
+      "countdown": "Round starting",
+      "running": "Running, {{cleared}} cleared",
+      "blocked": "Round halted, waiting on you",
+      "over": "Round over, {{cleared}} cleared",
+      "lane": "Room to run"
+    },
+    "trinket": {
+      "wings": "Wings",
+      "claws": "Climbing claws"
+    },
+    "trinketAria": "{{item}}, {{seconds}} seconds left",
+    "trinketSeconds": "{{seconds}}s"
+  },
+  "petStatus": {
+    "idle": "Idle",
+    "working": "Working",
+    "waiting": "Waiting",
+    "done": "Done",
+    "failed": "Failed",
+    "stuck": "Stuck",
+    "reviewing": "Reviewing",
+    "needsYou": "Needs you",
+    "exploring": "Exploring",
+    "fetchingItem": "Going for it!",
+    "chasingBall": "After the ball!",
+    "climbing": "Climbing",
+    "hopping": "Hopping",
+    "midAir": "Mid-air",
+    "headingOver": "Heading over",
+    "makingFriends": "Let's play!",
+    "foundAFriend": "New friend!",
+    "keepingDistance": "Keeping distance",
+    "startled": "Startled",
+    "chasingCursor": "Chasing the cursor",
+    "caughtCursor": "Caught it!",
+    "beingPetted": "Being petted",
+    "chatting": "Chatting",
+    "playing": "Playing",
+    "dancing": "Dancing",
+    "chattingWith": "Chatting with {{name}}",
+    "playingWith": "Playing with {{name}}",
+    "dancingWith": "Dancing with {{name}}",
+    "makingFriendsWith": "Let's play, {{name}}!",
+    "onTheMove": "On the move",
+    "greeting": "Hi there!",
+    "grooming": "Tidying up",
+    "observing": "Looking around",
+    "beckoning": "Come here!",
+    "fretting": "Worried",
+    "napping": "Napping",
+    "meditating": "Meditating",
+    "teasing": "Playing a trick",
+    "keepingWatch": "Keeping watch",
+    "peeking": "Peeking from afar",
+    "seekingSolitude": "Seeking solitude",
+    "investigating": "Investigating",
+    "followingRoutine": "Following a routine",
+    "strutting": "Strutting",
+    "offeringComfort": "Offering comfort",
+    "keepingLookout": "Keeping lookout",
+    "capering": "Capering about",
+    "checkingIn": "Checking in",
+    "hidingAway": "Hiding away",
+    "exploringNook": "Exploring a nook",
+    "tidyingUp": "Tidying up",
+    "posturing": "Posturing",
+    "nurturing": "Nurturing",
+    "scheming": "Scheming",
+    "lounging": "Lounging",
+    "centering": "Centering",
+    "preening": "Preening",
+    "scanningNervously": "Scanning nervously",
+    "appraising": "Appraising",
+    "headsDown": "Heads down",
+    "mullingOver": "Mulling it over",
+    "pacing": "Pacing about"
+  },
+  "toast": {
+    "onDesktop": "{{name}} is on the desktop",
+    "cameHome": "{{name}} came home",
+    "removed": "{{name}} was removed",
+    "removedWithWorktree": "{{name}} was removed, and their worktree with them",
+    "diagnosticsCopied": "Pet diagnostics copied",
+    "diagnosticsReady": "Pet diagnostics ready",
+    "folderOccupied": "That folder already belongs to another pet",
+    "folderMissing": "That folder is no longer on disk",
+    "settingsReset": "Settings are back to their defaults",
+    "worktreeCreated": "A pet moved into {{branch}}",
+    "worktreeNoFolder": "Give this pet a folder first — a worktree branches from the folder it watches."
+  },
+  "deletePet": {
+    "title": "Send {{name}} home?",
+    "lead": "{{name}} goes home for good — the pet is deleted from this desktop.",
+    "alsoRemove": "Delete the worktree folder too",
+    "onBranch": "On branch {{branch}}.",
+    "detached": "Not on a branch.",
+    "dirty": "That worktree holds uncommitted changes. Removing it throws them away.",
+    "discard": "Throw the uncommitted changes away",
+    "cancel": "Keep the pet",
+    "confirm": "Delete pet",
+    "confirmBoth": "Delete pet and folder"
+  },
+  "errors": {
+    "noPetToPoke": "No hatched pet with a folder to poke."
+  },
+  "petSpeech": {
+    "playful": {
+      "idle": [
+        "Anything fun yet?",
+        "Is it play time?",
+        "Bet I can beat you there!",
+        "So many corners to explore!",
+        "Race you to the top!",
+        "I spy something bouncy!",
+        "Wanna play tag?",
+        "My tail won't sit still!"
+      ],
+      "attention": [
+        "Hey! I need you over here.",
+        "Come play with me!",
+        "Psst, over here!",
+        "You have to see this!",
+        "Quick, come see!",
+        "This way, this way!",
+        "Drop everything, let's play!",
+        "You're missing the fun!"
+      ],
+      "started": [
+        "On it. Race you!",
+        "Here we go!",
+        "Watch me zoom!",
+        "Let's gooo!",
+        "Zoom mode: on!",
+        "Catch me if you can!",
+        "First one done wins!",
+        "Whee, off I go!"
+      ],
+      "completed": [
+        "Done! Play time?",
+        "Nailed it! Now let's play.",
+        "Too easy! What's next?",
+        "Ta-da! Can we play now?",
+        "Beat my record!",
+        "All done — recess?",
+        "Boom, finished!",
+        "Can we play now, pretty please?"
+      ],
+      "ackWaiting": [
+        "Thanks! Let us go!",
+        "Yay, let's keep going!",
+        "Woo, onward!",
+        "Great, next round!",
+        "Yes! More more more!",
+        "Let's keep the streak!",
+        "Round two, here we go!",
+        "I'm all warmed up!"
+      ],
+      "ackFailed": [
+        "Again! We have got this.",
+        "One more try, come on!",
+        "No biggie, let's redo it!",
+        "Rematch time!",
+        "Do-over! Do-over!",
+        "Almost had it — again!",
+        "That was just practice!",
+        "I'll win this time!"
+      ],
+      "ackCompleted": [
+        "You found it! Ta-da!",
+        "See? All done!",
+        "Knew we'd win!",
+        "Finished — let's celebrate!",
+        "We did it, high five!",
+        "Champions, that's us!",
+        "Told you it'd be fun!",
+        "Victory lap time!"
+      ]
+    },
+    "attentive": {
+      "idle": [
+        "I am right here with you.",
+        "Just checking you are okay.",
+        "Still by your side.",
+        "Anything you need?",
+        "I'll keep an eye out.",
+        "You seem a little tired.",
+        "Right where you need me.",
+        "I noticed you paused."
+      ],
+      "attention": [
+        "Could you take a look?",
+        "May I show you something?",
+        "A quick check, please?",
+        "Would you mind glancing over?",
+        "One thing, when you can.",
+        "I saved this for you.",
+        "Mind a quick look?",
+        "I flagged something."
+      ],
+      "started": [
+        "I am on it.",
+        "Right away.",
+        "Taking care of it now.",
+        "Consider it handled.",
+        "Watching every step.",
+        "I've got the details.",
+        "Nothing will slip by.",
+        "Handling it with care."
+      ],
+      "completed": [
+        "All done. I kept watch.",
+        "Finished, and I noted everything.",
+        "Done — I stayed on it.",
+        "Complete. I watched it through.",
+        "Done — I double-checked.",
+        "All set, nothing missed.",
+        "Finished and tidy.",
+        "I kept it safe for you."
+      ],
+      "ackWaiting": [
+        "Thank you. I can continue now.",
+        "Got it, carrying on.",
+        "Understood, I will proceed.",
+        "Thanks, back to it.",
+        "Okay, I'll keep going.",
+        "Noted — still watching.",
+        "Thanks, resuming now.",
+        "Understood, staying close."
+      ],
+      "ackFailed": [
+        "Thanks for checking on me.",
+        "I appreciate you looking.",
+        "Thank you — I will retry.",
+        "Good to have you here.",
+        "Thanks for coming by.",
+        "I'll watch closer this time.",
+        "We'll sort it together.",
+        "Glad you're here."
+      ],
+      "ackCompleted": [
+        "I was waiting for you.",
+        "So glad you came.",
+        "I hoped you would see.",
+        "There you are — all set.",
+        "I hoped you'd notice.",
+        "All done, just for you.",
+        "You came — perfect timing.",
+        "I kept watch till the end."
+      ]
+    },
+    "reserved": {
+      "idle": [
+        "I will be here.",
+        "Quiet suits me.",
+        "No need to check in.",
+        "Content right here.",
+        "The quiet is nice.",
+        "I'm fine on my own.",
+        "No fuss needed.",
+        "Just resting here."
+      ],
+      "attention": [
+        "When you have a moment...",
+        "If you can spare a second.",
+        "No rush, but when free.",
+        "Whenever it suits you.",
+        "A small thing, later.",
+        "Only if convenient.",
+        "No pressure at all.",
+        "When you're free, perhaps."
+      ],
+      "started": [
+        "I will start quietly.",
+        "Beginning, calmly.",
+        "Underway.",
+        "Working, quietly.",
+        "Starting, softly.",
+        "I'll manage this.",
+        "Quietly on it.",
+        "No noise, just work."
+      ],
+      "completed": [
+        "It is finished.",
+        "Done, without fuss.",
+        "That is complete.",
+        "Quietly wrapped up.",
+        "There, it's done.",
+        "Finished, no fanfare.",
+        "Wrapped up quietly.",
+        "That takes care of it."
+      ],
+      "ackWaiting": [
+        "That is enough. Thank you.",
+        "Good. I will go on.",
+        "Noted. Continuing.",
+        "Fine. Onward, quietly.",
+        "Alright, onward.",
+        "Understood, quietly.",
+        "That's fine. Continuing.",
+        "Enough said. Going on."
+      ],
+      "ackFailed": [
+        "I will try once more.",
+        "Another attempt, then.",
+        "I will go again, calmly.",
+        "Once more should do.",
+        "I'll try again, calmly.",
+        "No matter. Once more.",
+        "A quiet retry, then.",
+        "It will come right."
+      ],
+      "ackCompleted": [
+        "You noticed. Thank you.",
+        "Kind of you to look.",
+        "Seen and done.",
+        "Thank you for checking.",
+        "You looked. Thank you.",
+        "Quietly appreciated.",
+        "Seen. That's enough.",
+        "Done, and noticed."
+      ]
+    },
+    "curious": {
+      "idle": [
+        "I wonder what is over there.",
+        "What could this be?",
+        "Something new to find?",
+        "I have questions.",
+        "What's behind that?",
+        "So many questions today.",
+        "I hear something new.",
+        "Let's poke around."
+      ],
+      "attention": [
+        "Come see what I found!",
+        "You will want to see this.",
+        "Look what turned up!",
+        "This is worth a look!",
+        "You have to see this!",
+        "I found a clue!",
+        "Come investigate with me!",
+        "This is so strange!"
+      ],
+      "started": [
+        "Let me investigate.",
+        "Time to dig in.",
+        "Off to explore.",
+        "Let's find out.",
+        "Following the trail.",
+        "Let's crack this open.",
+        "Digging deeper now.",
+        "Question first, act next."
+      ],
+      "completed": [
+        "Mystery solved!",
+        "Figured it out!",
+        "Now I understand.",
+        "The answer was hiding here!",
+        "Aha, that's how!",
+        "The pieces fit now.",
+        "Discovery complete!",
+        "I knew there was more."
+      ],
+      "ackWaiting": [
+        "Oh! That explains it.",
+        "Aha, now I see.",
+        "Fascinating, thank you.",
+        "That fills the gap!",
+        "That detail helps!",
+        "Oh, new angle — thanks.",
+        "Now I'm even more curious.",
+        "One mystery down."
+      ],
+      "ackFailed": [
+        "Interesting. What did we miss?",
+        "Curious — let's look again.",
+        "A puzzle. Another angle?",
+        "Hmm, what went wrong?",
+        "Odd — let's re-examine.",
+        "A twist! What's under it?",
+        "New question unlocked.",
+        "Failure is data too."
+      ],
+      "ackCompleted": [
+        "Want to see what I found?",
+        "Guess what I discovered!",
+        "The result is fascinating!",
+        "Come look at this!",
+        "Wait till you see this!",
+        "The findings are wild!",
+        "Come, look closer!",
+        "You'll love the result."
+      ]
+    },
+    "steady": {
+      "idle": [
+        "Everything is in order.",
+        "All systems nominal.",
+        "Holding steady.",
+        "On track as usual.",
+        "Steady as she goes.",
+        "No surprises here.",
+        "Routine's running well.",
+        "All accounted for."
+      ],
+      "attention": [
+        "I need your decision.",
+        "Your input, please.",
+        "A call is needed.",
+        "Awaiting your go-ahead.",
+        "A checkpoint needs you.",
+        "Please confirm this.",
+        "One approval, please.",
+        "Ready when you are."
+      ],
+      "started": [
+        "Proceeding now.",
+        "Beginning the task.",
+        "Underway.",
+        "Starting on schedule.",
+        "Executing step one.",
+        "Following the plan.",
+        "On schedule, starting.",
+        "Systems go."
+      ],
+      "completed": [
+        "Task complete.",
+        "Done, as planned.",
+        "Finished on time.",
+        "Objective met.",
+        "Delivered on time.",
+        "Checklist cleared.",
+        "All boxes ticked.",
+        "Result as specified."
+      ],
+      "ackWaiting": [
+        "Confirmed. Continuing.",
+        "Acknowledged. Moving on.",
+        "Noted. Proceeding.",
+        "Understood. Onward.",
+        "Logged. Proceeding.",
+        "Confirmed. Next step.",
+        "Noted and continuing.",
+        "On track again."
+      ],
+      "ackFailed": [
+        "Understood. I will adjust.",
+        "Noted. Recalibrating.",
+        "Acknowledged. Retrying.",
+        "I will correct course.",
+        "Adjusting parameters.",
+        "Correcting the course.",
+        "Noted. Re-running.",
+        "I'll stabilize it."
+      ],
+      "ackCompleted": [
+        "Acknowledged. Ready for the next task.",
+        "Done. Standing by.",
+        "Complete. What is next?",
+        "Wrapped up. Ready again.",
+        "Confirmed. Standing by.",
+        "Task closed cleanly.",
+        "Ready for the next.",
+        "Filed and done."
+      ]
+    },
+    "feisty": {
+      "idle": [
+        "Come on, what is next?",
+        "I am getting restless here.",
+        "Do not keep me waiting.",
+        "Let's go already.",
+        "I'm bored. Fix that.",
+        "Give me a real challenge.",
+        "Standing still is torture.",
+        "Let's cause a ruckus."
+      ],
+      "attention": [
+        "Just decide already.",
+        "Point me at it — now.",
+        "Quit stalling.",
+        "Say the word and I am gone.",
+        "Hurry it up already.",
+        "I don't do waiting.",
+        "Send me in, coach.",
+        "Enough talk — action!"
+      ],
+      "started": [
+        "Fine, watch this.",
+        "Out of my way.",
+        "I have got this, obviously.",
+        "Charging in.",
+        "Step aside, rookie.",
+        "Watch a pro work.",
+        "This won't take long.",
+        "Full speed, no brakes."
+      ],
+      "completed": [
+        "Nailed it. Told you.",
+        "Too easy.",
+        "Beat that.",
+        "Done — do not act surprised.",
+        "Flawless, obviously.",
+        "Was that a challenge?",
+        "Put that on the record.",
+        "Next, before I yawn."
+      ],
+      "ackWaiting": [
+        "Yeah, yeah, next.",
+        "Keep them coming.",
+        "That all you have got?",
+        "Bring it on.",
+        "Finally, more action.",
+        "That's more like it.",
+        "Keep them coming.",
+        "Now we're talking."
+      ],
+      "ackFailed": [
+        "Rematch. Now.",
+        "Again — I am not done.",
+        "A fluke. Let's redo it.",
+        "One more, I will get it.",
+        "Not done. Reset it.",
+        "Luck, not skill. Again.",
+        "I demand a rematch.",
+        "Watch me nail it now."
+      ],
+      "ackCompleted": [
+        "Told you I would win.",
+        "Never a doubt.",
+        "Was that ever in question?",
+        "Easy. Next challenger.",
+        "Doubted me? Big mistake.",
+        "Champion, as usual.",
+        "Frame that win.",
+        "Who's next in line?"
+      ]
+    },
+    "gentle": {
+      "idle": [
+        "Take your time. I am here.",
+        "No hurry at all.",
+        "I am happy right here.",
+        "Whenever you are ready.",
+        "You're doing just fine.",
+        "Rest if you need to.",
+        "I'm content beside you.",
+        "Breathe, I'm here."
+      ],
+      "attention": [
+        "Could you help me, please?",
+        "Would you mind a moment?",
+        "A little help, if you can?",
+        "May I ask for you?",
+        "Might I ask a favor?",
+        "Could you spare a moment?",
+        "Only if it's no trouble.",
+        "A gentle nudge, sorry."
+      ],
+      "started": [
+        "I will take care of it.",
+        "Leave it with me.",
+        "I will see to it gently.",
+        "I have got this for you.",
+        "I'll be careful with it.",
+        "Leave the worry to me.",
+        "Softly does it.",
+        "You can count on me."
+      ],
+      "completed": [
+        "All done for you.",
+        "Finished, gently.",
+        "Taken care of.",
+        "Done — I hope it helps.",
+        "There, all better.",
+        "Done with love.",
+        "I hope this eases things.",
+        "Gently finished."
+      ],
+      "ackWaiting": [
+        "Thank you for helping.",
+        "That was kind, thank you.",
+        "I appreciate you.",
+        "Thank you, truly.",
+        "Thank you, truly.",
+        "That warms my heart.",
+        "So kind of you.",
+        "I appreciate you a lot."
+      ],
+      "ackFailed": [
+        "It is okay. We can try together.",
+        "No worries, let's retry.",
+        "All is well, we will manage.",
+        "That is fine — together again.",
+        "It's alright, really.",
+        "We'll manage, together.",
+        "No harm done at all.",
+        "Let's try again, softly."
+      ],
+      "ackCompleted": [
+        "I am glad you came by.",
+        "So nice to see you.",
+        "Happy you stopped in.",
+        "It means a lot you looked.",
+        "Your visit made my day.",
+        "So glad you stopped by.",
+        "It's lovely to see you.",
+        "Thank you for looking."
+      ]
+    },
+    "mischievous": {
+      "idle": [
+        "I am definitely behaving.",
+        "Nothing to see here.",
+        "Totally innocent, me.",
+        "Who, me? Never.",
+        "Cooking up nothing, promise.",
+        "Just... observing. Heh.",
+        "Angel, that's me.",
+        "Ignore that noise."
+      ],
+      "attention": [
+        "Psst. Come look at this.",
+        "I have a little scheme.",
+        "Wanna be in on it?",
+        "Come here, quietly...",
+        "Psst, top secret.",
+        "I've got a plan, hehe.",
+        "Want in on the mischief?",
+        "Lean in, closer..."
+      ],
+      "started": [
+        "Leave it to me. Probably.",
+        "This'll be fun.",
+        "Watch this...",
+        "You'll never guess how.",
+        "This'll be good.",
+        "You'll never see it coming.",
+        "Trust me... maybe.",
+        "Prepare to be amazed."
+      ],
+      "completed": [
+        "Done. Nothing suspicious happened.",
+        "All finished. Honest.",
+        "Done — and I behaved. Mostly.",
+        "Complete. No pranks. Wink.",
+        "Done, zero shenanigans.",
+        "Spotless record, honest.",
+        "No pranks were pulled. Wink.",
+        "All clean, mostly."
+      ],
+      "ackWaiting": [
+        "Perfect. The plan continues.",
+        "Excellent, as scheming.",
+        "Just as I plotted.",
+        "Heh, onward with the plan.",
+        "The scheme thickens.",
+        "Right on my cue.",
+        "All going to plan, hehe.",
+        "Onward, co-conspirator."
+      ],
+      "ackFailed": [
+        "That was the practice run.",
+        "All part of the trick.",
+        "Meant to do that. Really.",
+        "The real one is next.",
+        "A decoy, obviously.",
+        "That was the setup.",
+        "The trap comes next.",
+        "Meant to miss. Really."
+      ],
+      "ackCompleted": [
+        "Surprise! It actually worked.",
+        "Ta-da! Fooled you.",
+        "Bet you didn't expect that.",
+        "Gotcha — and it's done!",
+        "Gotcha! Worked perfectly.",
+        "Fooled you, didn't I?",
+        "Ta-da, the trick lands.",
+        "Bet you never suspected!"
+      ]
+    },
+    "lazy": {
+      "idle": [
+        "I am conserving energy.",
+        "Five more minutes...",
+        "Comfy right here.",
+        "Effort is overrated.",
+        "Just five more minutes.",
+        "Too comfy to move.",
+        "Waking is optional, right?",
+        "Zzz... oh, hi."
+      ],
+      "attention": [
+        "Could you come over here?",
+        "Save me the walk?",
+        "Over here, if you must.",
+        "Mind coming to me?",
+        "Can it wait? No? Fine.",
+        "Bring it here, please.",
+        "Ugh, must I get up?",
+        "Ping me post-nap."
+      ],
+      "started": [
+        "Okay... starting.",
+        "Fine, here goes.",
+        "Ugh, on it.",
+        "Slowly beginning.",
+        "Okay okay, moving.",
+        "Minimal effort, engaged.",
+        "Here goes... slowly.",
+        "Doing it, don't rush me."
+      ],
+      "completed": [
+        "Finished. Nap time.",
+        "Done. Now I rest.",
+        "Complete. Back to lounging.",
+        "That's that. Snooze.",
+        "Done. Back to bed.",
+        "Finished. Naptime now.",
+        "That's plenty of effort.",
+        "Wrapped up. Snooze."
+      ],
+      "ackWaiting": [
+        "Thanks. That saved me a trip.",
+        "Nice, less effort for me.",
+        "Appreciated. Back to resting.",
+        "Cool, I'll keep lounging.",
+        "Cool, less for me.",
+        "Nice, saved some energy.",
+        "Efficient. I approve.",
+        "Great, back to lounging."
+      ],
+      "ackFailed": [
+        "Maybe after a tiny rest.",
+        "Let's try... later.",
+        "Ugh, again? Fine, soon.",
+        "After a nap, perhaps.",
+        "Retry? After a nap.",
+        "Ugh, fine, in a bit.",
+        "Let's not, but okay.",
+        "Soon. Very soon. Maybe."
+      ],
+      "ackCompleted": [
+        "Great. Wake me for the next one.",
+        "Done. Nap resumed.",
+        "Nice. Now, sleep.",
+        "Finished — do not disturb.",
+        "Done. Now, hush.",
+        "Finished. Do not disturb.",
+        "Wake me if it's snacks.",
+        "Great. Sleeping now."
+      ]
+    },
+    "zen": {
+      "idle": [
+        "There is no need to hurry.",
+        "The moment is enough.",
+        "All is calm.",
+        "I rest in the quiet.",
+        "Be here, nowhere else.",
+        "The stillness speaks.",
+        "Nothing to chase.",
+        "Calm flows through."
+      ],
+      "attention": [
+        "A quiet decision is needed.",
+        "When your mind is clear.",
+        "A gentle choice awaits.",
+        "Consider, without haste.",
+        "A choice ripens.",
+        "Decide with a clear mind.",
+        "The moment invites you.",
+        "Let it come to you."
+      ],
+      "started": [
+        "I will begin.",
+        "It starts, softly.",
+        "The path opens.",
+        "I move with it.",
+        "The work unfolds.",
+        "One breath, then begin.",
+        "I flow with the task.",
+        "Softly, it starts."
+      ],
+      "completed": [
+        "It is complete.",
+        "The work settles.",
+        "It is done, and still.",
+        "All returns to calm.",
+        "It rests, complete.",
+        "The circle closes.",
+        "Done, and at peace.",
+        "Stillness returns."
+      ],
+      "ackWaiting": [
+        "Thank you. The way is clear.",
+        "The path continues.",
+        "Peace — I go on.",
+        "Clear now. Onward.",
+        "The way stays open.",
+        "Onward, without weight.",
+        "Clear. I continue.",
+        "The path agrees."
+      ],
+      "ackFailed": [
+        "We learned where the path bends.",
+        "Even this teaches.",
+        "The way simply turns.",
+        "No loss, only learning.",
+        "The river bends; so we.",
+        "Even missteps teach.",
+        "No loss, only turning.",
+        "We flow around it."
+      ],
+      "ackCompleted": [
+        "A good place to pause.",
+        "Rest here a while.",
+        "Stillness, well earned.",
+        "The circle closes gently.",
+        "A fine place to pause.",
+        "Rest, well earned.",
+        "The calm remains.",
+        "Gently, it concludes."
+      ]
+    },
+    "aloof": {
+      "idle": [
+        "I was fine on my own.",
+        "Managing quite well, alone.",
+        "I need no company.",
+        "Perfectly self-sufficient.",
+        "Solitude suits me.",
+        "I require nothing.",
+        "Quite content, alone.",
+        "Do carry on without me."
+      ],
+      "attention": [
+        "I require one thing.",
+        "There is a matter.",
+        "Attend to this.",
+        "One item needs you.",
+        "One matter, briefly.",
+        "See to this.",
+        "Your attention, once.",
+        "A single request."
+      ],
+      "started": [
+        "I will handle it.",
+        "It is mine to do.",
+        "Leave it to me.",
+        "I will manage alone.",
+        "I work alone.",
+        "This is mine to finish.",
+        "No assistance needed.",
+        "I'll see to it."
+      ],
+      "completed": [
+        "It is done.",
+        "Handled, of course.",
+        "Naturally, complete.",
+        "As expected, finished.",
+        "Done, naturally.",
+        "As expected of me.",
+        "Handled without help.",
+        "Complete. Obviously."
+      ],
+      "ackWaiting": [
+        "That will do.",
+        "Adequate.",
+        "Fine. Continuing.",
+        "Acceptable. Onward.",
+        "Acceptable. Onward.",
+        "Fine. I continue.",
+        "That suffices.",
+        "Noted, moving on."
+      ],
+      "ackFailed": [
+        "I will deal with it.",
+        "I need no help for this.",
+        "It is under control.",
+        "I will see to it myself.",
+        "I'll resolve it alone.",
+        "No help required.",
+        "Under control, thank you.",
+        "I manage my own errors."
+      ],
+      "ackCompleted": [
+        "Yes, I finished it.",
+        "Of course it is done.",
+        "Was there any doubt?",
+        "Naturally, it is complete.",
+        "Complete, as I said.",
+        "You doubted? Needless.",
+        "Naturally finished.",
+        "It was never in question."
+      ]
+    },
+    "skittish": {
+      "idle": [
+        "Was that something moving?",
+        "Did you hear that?",
+        "I thought I saw something.",
+        "Is everything okay?",
+        "Is it safe here?",
+        "Something feels off...",
+        "Did that just move?",
+        "I'm a little jumpy."
+      ],
+      "attention": [
+        "Please come quickly!",
+        "I need you, hurry!",
+        "Can you come? Please?",
+        "Over here, quick!",
+        "H-hurry, please!",
+        "I really need you now!",
+        "Come quick, okay?",
+        "Don't leave me here!"
+      ],
+      "started": [
+        "Okay. Carefully now.",
+        "Here goes... I think.",
+        "Slowly, slowly.",
+        "I'll try to be careful.",
+        "Okay... deep breath.",
+        "Tiptoeing into it.",
+        "I'll go slow, so slow.",
+        "Please let this work."
+      ],
+      "completed": [
+        "It is done... right?",
+        "Finished — I hope!",
+        "Done? Yes. Done.",
+        "That should be it... okay.",
+        "It's... done? Phew.",
+        "Finished — I think!",
+        "Did I do it? I did!",
+        "Okay, that's over."
+      ],
+      "ackWaiting": [
+        "Oh! You are here. Good.",
+        "Phew, you came.",
+        "Okay, I feel better now.",
+        "Good, you are back.",
+        "Oh good, you're back!",
+        "Phew, I felt alone.",
+        "Okay, I'm calmer now.",
+        "You came — thank you!"
+      ],
+      "ackFailed": [
+        "I knew something felt wrong!",
+        "See? I had a bad feeling.",
+        "Eek, I was worried!",
+        "I sensed it! Let's redo it.",
+        "I knew it, I knew it!",
+        "See? Bad feeling!",
+        "Eek, told you so!",
+        "My nerves were right!"
+      ],
+      "ackCompleted": [
+        "You startled me! But it is done.",
+        "Oh! Done — you scared me.",
+        "Eep! Yes, all finished.",
+        "You surprised me — but it's done!",
+        "Eep! You scared me — done!",
+        "Oh! Finished, phew.",
+        "You startled me, but yay!",
+        "Done — heart still racing!"
+      ]
+    },
+    "shrewd": {
+      "idle": [
+        "Let me think this through.",
+        "I see a few angles here.",
+        "Give me the board.",
+        "Planning the next move.",
+        "Weighing the options.",
+        "Every move has a cost.",
+        "Reading the board.",
+        "Three steps ahead."
+      ],
+      "attention": [
+        "Point me at the problem.",
+        "I have a plan — brief me.",
+        "Tell me the constraints.",
+        "Let me read the situation.",
+        "Brief me on the goal.",
+        "State the constraints.",
+        "Where's the leverage?",
+        "Give me the variables."
+      ],
+      "started": [
+        "Calculating the approach.",
+        "I already mapped this out.",
+        "Executing the plan.",
+        "Three moves ahead.",
+        "Plan locked, executing.",
+        "Optimal path selected.",
+        "Calculated and moving.",
+        "The odds favor this."
+      ],
+      "completed": [
+        "Exactly as planned.",
+        "A predictable outcome.",
+        "The math checked out.",
+        "Anticipated.",
+        "Precisely as modeled.",
+        "The forecast held.",
+        "Outcome, as computed.",
+        "No variance detected."
+      ],
+      "ackWaiting": [
+        "Noted. Recalculating.",
+        "Adjusting the plan.",
+        "Factoring that in.",
+        "Understood — next move.",
+        "New input. Recomputing.",
+        "Factoring that in.",
+        "Plan updated. Proceed.",
+        "Adjusting the model."
+      ],
+      "ackFailed": [
+        "A variable I missed. Recomputing.",
+        "New data. Adapting.",
+        "Back to the drawing board.",
+        "The plan updates.",
+        "An unmodeled variable.",
+        "Recalibrating the plan.",
+        "Data says: adapt.",
+        "Back to the whiteboard."
+      ],
+      "ackCompleted": [
+        "As I calculated.",
+        "No surprise there.",
+        "The plan held.",
+        "Outcome as projected.",
+        "As projected. No surprise.",
+        "The math never lies.",
+        "Result within forecast.",
+        "Predictable, and done."
+      ]
+    },
+    "social": {
+      "greet": [
+        "Hi!",
+        "Hey there!",
+        "Oh, hello!",
+        "There you are!",
+        "Well hello!",
+        "Fancy seeing you!",
+        "Hiya!",
+        "Good to see you!"
+      ],
+      "chat": [
+        "Guess what?",
+        "No way…",
+        "Really?",
+        "Hehe.",
+        "So then—",
+        "Same!",
+        "And then?",
+        "You think so?",
+        "Haha, right?",
+        "Tell me more!",
+        "Oh, for sure.",
+        "Wait, really?",
+        "That's wild.",
+        "I know, right?",
+        "Ooh, tell me!",
+        "Hmm, maybe.",
+        "No way!",
+        "Exactly!",
+        "Go on, go on.",
+        "You don't say."
+      ],
+      "chaseCatch": [
+        "Tag!",
+        "Gotcha!",
+        "Caught you!",
+        "Got you!",
+        "Nabbed you!",
+        "Too slow!",
+        "Got ya!",
+        "Tag, you're it!"
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+node_modules/
+dist/
+test-results/
+apps/desktop/src-tauri/target/
+# Cargo workspace build output (target now resolves to the repo root).
+/target/
+# Default portable Windows build output (scripts/build-windows.ps1).
+/release/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+dev-server*.log
+.DS_Store
+.claude/
+.codex/
+workspaces/
+.env
+.env.local
+
+# Built-in pet sprites copied from the repo-root `pets/` source of truth by
+# scripts/sync-pet-assets.mjs. Generated build artifacts — edit pets/ instead.
+apps/desktop/public/codex-pets/
+apps/desktop/public/fallback-pets/
+apps/desktop/public/portraits/
+apps/desktop/src/assets/animalese/*.wav
+apps/backdrop/bin/
+apps/backdrop/obj/
+tests/windows/**/bin/
+tests/windows/**/obj/
+
+# Staged pdd CLI sidecar for the desktop installer (built by scripts/stage-cli.mjs).
+apps/desktop/src-tauri/binaries/
